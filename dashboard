@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<!-- v20260624153333 -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DPC · Sistema Financiero</title>
+<style>
+:root{--bg:#F4F5F9;--surface:#FFF;--s2:#F0F2F8;--border:#E0E3F0;--acc:#2D4EF5;--mpo:#0A7EA4;--paj:#C0392B;--text:#1A1D2E;--mut:#6B7080;--grn:#1A9E6A;--red:#C0392B;--ylw:#C87A00;--f:'Inter',-apple-system,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--f);font-size:14px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:54px;background:var(--surface);border-bottom:1px solid var(--border);box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.logo{display:flex;align-items:center;gap:8px}
+.li{width:28px;height:28px;background:var(--acc);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px}
+.ln{font-weight:700;font-size:14px;letter-spacing:-.3px}.ls{font-size:10px;color:var(--mut)}
+.hr{display:flex;align-items:center;gap:8px}
+select{background:var(--surface);border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:6px;font-size:12px;outline:none}
+.lt{display:flex;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.lb{padding:5px 12px;border:none;background:transparent;color:var(--mut);font-size:12px;font-weight:600;cursor:pointer}
+.lb:not(:last-child){border-right:1px solid var(--border)}
+.aa{background:var(--acc);color:#fff}.am{background:var(--mpo);color:#fff}.ap{background:var(--paj);color:#fff}
+.tabs{display:flex;padding:0 24px;background:var(--surface);border-bottom:1px solid var(--border);overflow-x:auto}
+.tab{padding:12px 14px;font-size:12px;font-weight:500;color:var(--mut);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap}
+.tab:hover{color:var(--text)}.tab.active{color:var(--acc);border-bottom-color:var(--acc);font-weight:600}
+.cnt{padding:20px 24px;max-width:1500px;margin:0 auto}
+.view{display:none}.view.active{display:block}
+.loading{display:flex;align-items:center;justify-content:center;height:300px;flex-direction:column;gap:12px}
+.sp{width:28px;height:28px;border:3px solid var(--border);border-top-color:var(--acc);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.kg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:13px 15px}
+.kpi.ba{border-left:3px solid var(--acc)}.kpi.bg{border-left:3px solid var(--grn)}.kpi.br{border-left:3px solid var(--red)}.kpi.by{border-left:3px solid var(--ylw)}.kpi.bm{border-left:3px solid var(--mpo)}.kpi.bp{border-left:3px solid var(--paj)}
+.kl{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+.kv{font-size:20px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.ks{font-size:10px;color:var(--mut);margin-top:2px}
+.kbar{height:3px;background:var(--border);border-radius:2px;margin-top:8px}
+.kbf{height:100%;border-radius:2px;transition:width .5s}
+.sec{margin-bottom:16px}
+.sh{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
+.st{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px}
+.tw{background:var(--surface);border:1px solid var(--border);border-radius:9px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+thead th{padding:8px 12px;text-align:right;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.4px;border-bottom:1px solid var(--border);background:var(--s2);white-space:nowrap}
+thead th:first-child{text-align:left}
+tbody td{padding:9px 12px;text-align:right;font-size:12px;border-bottom:1px solid var(--border);white-space:nowrap}
+tbody td:first-child{text-align:left}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.cl:hover{background:#EEF2FF;cursor:pointer}
+.tt td{font-weight:700;background:var(--s2)}
+.ts td{background:#FAFBFF;font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.5px;padding:6px 12px}
+.np{color:var(--grn)}.nn{color:var(--red)}
+.cm{color:var(--mpo)}.cp{color:var(--paj)}
+.bdg{display:inline-flex;padding:1px 7px;border-radius:20px;font-size:10px;font-weight:600}
+.dm{background:rgba(10,126,164,.1);color:var(--mpo)}.dg{background:rgba(26,158,106,.1);color:var(--grn)}
+.dp2{background:rgba(192,57,43,.1);color:var(--paj)}.dy{background:rgba(200,122,0,.1);color:var(--ylw)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:900px){.g2{grid-template-columns:1fr}}
+.bc{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:15px 17px}
+.bct{font-size:10px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.6px;margin-bottom:11px}
+.bars{display:flex;flex-direction:column;gap:8px}
+.brow{display:flex;align-items:center;gap:8px}
+.blb{width:70px;font-size:11px;color:var(--mut);text-align:right;flex-shrink:0}
+.btr{flex:1;height:18px;background:var(--s2);border-radius:3px;overflow:hidden}
+.bf{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:6px;transition:width .5s}
+.bfv{font-size:10px;font-weight:700;color:#fff;white-space:nowrap}
+.bpc{width:38px;font-size:11px;color:var(--mut);text-align:right;flex-shrink:0}
+.ew{background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:15px 17px;margin-bottom:16px}
+.mini{display:flex;gap:3px;align-items:flex-end;height:80px;margin-top:8px}
+.mc{display:flex;flex-direction:column;align-items:center;flex:1}
+.mbw{display:flex;align-items:flex-end;gap:2px;height:80px;width:100%}
+.mb{flex:1;border-radius:3px 3px 0 0;min-height:2px}
+.ml{font-size:9px;color:var(--mut);margin-top:3px;text-align:center}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.18);z-index:99;display:none}
+.ov.open{display:block}
+.dpa{position:fixed;top:0;right:-500px;width:480px;height:100vh;background:var(--surface);border-left:1px solid var(--border);z-index:100;transition:right .25s;overflow-y:auto;box-shadow:-3px 0 16px rgba(0,0,0,.07)}
+.dpa.open{right:0}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--border);position:sticky;top:0;background:var(--surface)}
+.dt{font-size:14px;font-weight:700}
+.dc{background:var(--s2);border:none;color:var(--mut);font-size:14px;cursor:pointer;width:26px;height:26px;border-radius:5px}
+.db{padding:16px 18px}
+.dkg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.dk{background:var(--s2);border-radius:7px;padding:10px 12px}
+.dkl{font-size:9px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px}
+.dkv{font-size:16px;font-weight:800;font-variant-numeric:tabular-nums}
+.al{padding:9px 13px;border-radius:7px;font-size:11px;margin-bottom:12px}
+.ali{background:rgba(45,78,245,.05);border:1px solid rgba(45,78,245,.2);color:var(--acc)}
+.alw{background:rgba(200,122,0,.05);border:1px solid rgba(200,122,0,.2);color:var(--ylw)}
+@media(max-width:600px){.hdr,.tabs,.cnt{padding-left:14px;padding-right:14px}.ls{display:none}.dpa{width:100%}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="logo"><div class="li">🍿</div><div><div class="ln">Doc Popcorn Chile</div><div class="ls">Inversiones SHE+ · Sistema Financiero</div></div></div>
+  <div class="hr">
+    <select id="psel" onchange="onP()"><option>Cargando...</option></select>
+    <div class="lt">
+      <button class="lb aa" id="ba" onclick="setL('all')">Consolidado</button>
+      <button class="lb" id="bm" onclick="setL('mpo')">MPO</button>
+      <button class="lb" id="bp" onclick="setL('paj')">PAJ</button>
+    </div>
+  </div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="sT('eerr')">Resultado Económico</div>
+  <div class="tab" onclick="sT('flujo')">Flujo de Caja</div>
+  <div class="tab" onclick="sT('evol')">Evolución</div>
+  <div class="tab" onclick="sT('cmv')">CMV</div>
+  <div class="tab" onclick="sT('gastos')">Drill-down Gastos</div>
+</div>
+<div class="cnt">
+  <div class="view active" id="v-eerr"><div id="l-eerr" class="loading"><div class="sp"></div><span style="color:var(--mut)">Cargando...</span></div><div id="c-eerr" style="display:none"></div></div>
+  <div class="view" id="v-flujo"><div id="l-flujo" class="loading"><div class="sp"></div><span style="color:var(--mut)">Cargando...</span></div><div id="c-flujo" style="display:none"></div></div>
+  <div class="view" id="v-evol"><div id="l-evol" class="loading"><div class="sp"></div><span style="color:var(--mut)">Cargando...</span></div><div id="c-evol" style="display:none"></div></div>
+  <div class="view" id="v-cmv"><div id="l-cmv" class="loading"><div class="sp"></div><span style="color:var(--mut)">Cargando...</span></div><div id="c-cmv" style="display:none"></div></div>
+  <div class="view" id="v-gastos"><div id="l-gastos" class="loading"><div class="sp"></div><span style="color:var(--mut)">Cargando...</span></div><div id="c-gastos" style="display:none"></div></div>
+</div>
+<div class="ov" id="ov" onclick="closeD()"></div>
+<div class="dpa" id="dpa">
+  <div class="dh"><div class="dt" id="dtit">Detalle</div><button class="dc" onclick="closeD()">✕</button></div>
+  <div class="db" id="dbod"></div>
+</div>
+<script>
+// Token en variable de entorno Vercel (AIRTABLE_TOKEN)
+const TE='tbl0FSPsWkrE6vL2S',TV='tblAAx1iIr1uwEkNe',TN='tbltuHDa4bs6BiiBl',TC='tbli1cUatmPzPi9Fa',TCU='tblFPv0UaMXtM1wAf',TCMVP='tbluKYAOFWglTgsOj',TEMP='tblCoMsMwsLuIewuO';
+// Field IDs cartola
+const cCARGO='fld37FzbkjuZofs8t',cABONO='fld3eFT0scFbjPqDI',cTIPO='fldFnUoKOefBoHDUj';
+const cLOCAL='fldRttznens8QDGFm',cMESANO='fldJPEl5EzIiQfSFl',cDESC='fld56vmO3isalCT5J';
+// Field IDs nomina
+const nPER='fldoW2SHymT8U2sLp',nLOC='fld4tVTmKWEh811Lz',nSUELDO='fldoXfXELTz5UmIXZ';
+const nBONO='fldci07tNiehkUtAB',nCOL='fldYFbCbUXzOOlFoh',nMOV='fld3lXCpqh1DskdNg';
+const nRUT='fldeBrgXLBd29EFSr';
+const nHABERES='fldC0lfoAacS83tUp';   // total_haberes (incluye leyes sociales)
+const nNOMBRE='fldxXDGH86bnt9u1p';    // empleado (nombre directo, singleSelect)
+const nLIQUIDO='fldD2d2rcmMHDujFn';   // liquido_pagar
+// Field IDs EEFF
+const F={PER:'Periodo',LOC:'Local',VB:'Ventas_Brutas',VN:'Ventas_Netas',IVA:'IVA_Debito',
+  CMV:'CMV_Total',MBR:'Margen_Bruto_CLP',MBP:'Margen_Bruto_Pct',
+  RS:'RRHH_Sueldos',RB:'RRHH_Bonos_Devengados',RF:'RRHH_Beneficios',RT:'RRHH_Total',
+  AM:'Arriendo_Modulo',AB:'Arriendo_Bodega',ROY:'Royalty',OP:'Gastos_Operacionales',
+  TG:'Total_Gastos',EB:'EBITDA',EBP:'EBITDA_Pct',FI:'Flujo_Ingresos',FE:'Flujo_Egresos',FN:'Flujo_Neto'};
+
+let eeff=[],vt=[],nom=[],cart=[],cu=[],cmvProd=[],empleados=[],tab='eerr',loc='all',per='',ok=false;
+
+async function api(t,p=''){
+  let r=[],o='';
+  do{
+    const qs=`table=${encodeURIComponent(t)}${p}${o?'&offset='+encodeURIComponent(o):''}`;
+    const d=await(await fetch(`/api/airtable?${qs}`)).json();
+    if(d.error)throw new Error(d.error.message);
+    r=r.concat(d.records||[]);o=d.offset||'';
+  }while(o);return r;
+}
+
+async function init(){
+  try{
+    const[e,v,n,c,cc,cp,emp]=await Promise.all([
+      api(TE),
+      api(TV,'&returnFieldsByFieldId=true'),
+      api(TN,'&returnFieldsByFieldId=true'),
+      api(TC,'&returnFieldsByFieldId=true'),
+      api(TCU,'&returnFieldsByFieldId=true'),
+      api('tbluKYAOFWglTgsOj','&returnFieldsByFieldId=true'),  // CMV_productos
+      api('tblCoMsMwsLuIewuO','&returnFieldsByFieldId=true')  // EMPLEADOS: fldt8Mpzu5hZW5bXK=nombre, fldJ3yOPwKlGbq50A=rut sin puntos
+    ]);
+    eeff=e.map(r=>r.fields);
+    vt=v.map(r=>r.fields);
+    nom=n.map(r=>r.fields);
+    cart=c.map(r=>r.fields);
+    cu=cc.map(r=>r.fields);
+    cmvProd=cp.map(r=>r.fields);
+    empleados=emp.map(r=>r.fields);
+
+    const ps=[...new Set(eeff.filter(d=>['Mall Plaza Oeste','Líder Pajaritos'].includes(gL(d[F.LOC]))).map(d=>d[F.PER]).filter(Boolean))].sort().reverse();
+    const s=document.getElementById('psel');
+    s.innerHTML=ps.map(p=>`<option value="${p}">${fP(p)}</option>`).join('');
+    // Construir índice global RUT→nombre desde EMPLEADOS
+    window._empIdx={};
+    empleados.forEach(e=>{
+      // returnFieldsByFieldId=true: fldt8Mpzu5hZW5bXK=nombre, fldJ3yOPwKlGbq50A=rut
+      const rut=(e['fldJ3yOPwKlGbq50A']||'').trim();  // sin puntos ej: "21141140-6"
+      const nom=(e['fldt8Mpzu5hZW5bXK']||'').trim();  // nombre completo
+      if(rut&&nom) window._empIdx[rut.replace(/\./g,'').toUpperCase()]=nom;
+    });
+    per=ps[0]||'';ok=true;render();
+  }catch(e){
+    document.querySelectorAll('.loading').forEach(el=>el.innerHTML=`<div class="al alw">Error: ${e.message}</div>`);
+  }
+}
+
+function sT(t){tab=t;document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active',['eerr','flujo','evol','cmv','gastos'][i]===t));document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(`v-${t}`).classList.add('active');if(ok)render();}
+function setL(l){loc=l;['all','mpo','paj'].forEach(x=>{const b=document.getElementById('b'+x[0]);b.className='lb';if(x===l)b.className+=' '+{all:'aa',mpo:'am',paj:'ap'}[x];});if(ok)render();}
+function onP(){per=document.getElementById('psel').value;if(ok)render();}
+function render(){if(tab==='eerr')rEERR();if(tab==='flujo')rFlujo();if(tab==='evol')rEvol();if(tab==='cmv')rCMV();if(tab==='gastos')rGastos();}
+
+function gL(v){if(!v)return'';const n=(v.name||v+'').toLowerCase();if(n.includes('pajar'))return'Líder Pajaritos';if(n.includes('oeste')||n.includes('plaza'))return'Mall Plaza Oeste';return v.name||v;}
+const CLP=v=>v==null?' — ':'$'+Math.round(v).toLocaleString('es-CL');
+const PCT=v=>v==null?' — ':(v*100).toFixed(1)+'%';
+const cls=v=>v>0?'np':v<0?'nn':'';
+function fP(p){if(!p)return'';const[y,m]=p.split('-');return['','Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'][+m]+' '+y;}
+function ma2p(ma){const n=String(ma);let mes,ano;if(n.length===5){mes=n[0];ano=n.slice(1);}else if(n.length===6){mes=n.slice(0,2);ano=n.slice(2);}else return null;return`${ano}-${('0'+mes).slice(-2)}`;}
+
+function getNomEmp(rut){
+  if(!rut) return '—';
+  const k=rut.replace(/\./g,'').toUpperCase(); // solo quitar puntos, conservar guión
+  return (window._empIdx&&window._empIdx[k])||rut;
+}
+function raw(p,ln){
+  // Filtrar por período y local (acepta con y sin tilde)
+  const candidates=eeff.filter(d=>d[F.PER]===p&&gL(d[F.LOC])===ln);
+  if(!candidates.length) return {};
+  // Priorizar: primero los que tienen CMV > 0, luego por CMV más alto
+  const conCMV=candidates.filter(d=>(d[F.CMV]||0)>0);
+  const pool=conCMV.length>0?conCMV:candidates;
+  return pool.reduce((best,d)=>(d[F.CMV]||0)>(best[F.CMV]||0)?d:best, pool[0]);
+}
+function getData(p){
+  const m=raw(p,'Mall Plaza Oeste'),j=raw(p,'Líder Pajaritos');
+  if(loc==='mpo')return{...m,_m:m,_p:j};
+  if(loc==='paj')return{...j,_m:m,_p:j};
+  const s=k=>(m[k]||0)+(j[k]||0);
+  const vn=s(F.VN),cmv=s(F.CMV),mbr=vn-cmv;
+  const rrhh=s(F.RT)||(s(F.RS)+s(F.RB)+s(F.RF));
+  const arr=s(F.AM)+s(F.AB),roy=s(F.ROY),op=s(F.OP),tg=rrhh+arr+roy+op,eb=mbr-tg;
+  return{[F.VB]:s(F.VB),[F.VN]:vn,[F.IVA]:s(F.IVA),[F.CMV]:cmv,[F.MBR]:mbr,[F.MBP]:vn>0?mbr/vn:0,
+    [F.RS]:s(F.RS),[F.RB]:s(F.RB),[F.RF]:s(F.RF),[F.RT]:rrhh,
+    [F.AM]:s(F.AM),[F.AB]:s(F.AB),[F.ROY]:roy,[F.OP]:op,[F.TG]:tg,[F.EB]:eb,[F.EBP]:vn>0?eb/vn:0,
+    [F.FI]:s(F.FI),[F.FE]:s(F.FE),[F.FN]:s(F.FI)-s(F.FE),_m:m,_p:j};
+}
+
+function show(id,html){document.getElementById(`l-${id}`).style.display='none';const c=document.getElementById(`c-${id}`);c.innerHTML=html;c.style.display='block';}
+
+// ── EERR ──────────────────────────────────────────────────
+function rEERR(){
+  const d=getData(per);
+  const m=raw(per,'Mall Plaza Oeste'),j=raw(per,'Líder Pajaritos');
+  const vn=d[F.VN]||0,cmv=d[F.CMV]||0,mbr=d[F.MBR]||(vn-cmv);
+  const mbrP=d[F.MBP]||(vn>0?mbr/vn:0);
+  const tg=d[F.TG]||0,eb=d[F.EB]||(mbr-tg),ebP=d[F.EBP]||(vn>0?eb/vn:0);
+  const is3=loc==='all';
+  const lbl=is3?'Consolidado':loc==='mpo'?'Mall Plaza Oeste':'Líder Pajaritos';
+
+  // helpers para 3 cols con % de participación
+  const vnM=m[F.VN]||0,vnP=j[F.VN]||0;
+  const cmvM=m[F.CMV]||0,cmvP=j[F.CMV]||0;
+  const mbrM=vnM-cmvM,mbrPj=vnP-cmvP;
+  const mbrPM=vnM>0?mbrM/vnM:0,mbrPP=vnP>0?mbrPj/vnP:0;
+  const rrhhM=(m[F.RT]||0),rrhhP=(j[F.RT]||0);
+  const arrM=(m[F.AM]||0)+(m[F.AB]||0),arrP=(j[F.AM]||0)+(j[F.AB]||0);
+  const royM=m[F.ROY]||0,royP=j[F.ROY]||0;
+  const opM=m[F.OP]||0,opP=j[F.OP]||0;
+  const tgM=(m[F.TG]||0)||(rrhhM+arrM+royM+opM);
+  const tgP=(j[F.TG]||0)||(rrhhP+arrP+royP+opP);
+  const ebM=mbrM-tgM,ebPj=mbrPj-tgP;
+
+  // Fila con 3 columnas: Consolidado | MPO (%) | PAJ (%)
+  function tr3(label,vC,vM,vP,isNeg,isBold,cls2='',onclick=''){
+    const cc=isBold?'tt':'';
+    const cn=onclick?'cl':'';
+    const fmt=v=>v?CLP(isNeg?-Math.abs(v):v):'—';
+    const pctM=vC?PCT(vM/Math.abs(vC)):' — ';
+    const pctP=vC?PCT(vP/Math.abs(vC)):' — ';
+    const c=v=>isNeg&&v?'nn':v<0?'nn':v>0&&!isNeg?'np':'';
+    return`<tr class="${cc} ${cn}" ${onclick?`onclick="${onclick}"`:''}>
+      <td>${label}</td>
+      <td class="${c(vC)||cls2}">${fmt(vC)}</td>
+      ${is3?`<td class="cm">${fmt(vM)}</td><td class="cm" style="font-size:11px;color:var(--mpo)">${pctM}</td><td class="cp">${fmt(vP)}</td><td class="cp" style="font-size:11px;color:var(--paj)">${pctP}</td>`:''}
+    </tr>`;
+  }
+  function trs(label){return`<tr class="ts"><td colspan="${is3?7:2}">${label}</td></tr>`;}
+
+  const th3=is3?`<th class="cm">MPO</th><th class="cm">MPO %</th><th class="cp">PAJ</th><th class="cp">PAJ %</th>`:'';
+
+  const comparativo=is3?`
+  <div class="g2" style="margin-bottom:16px">
+    <div class="bc"><div class="bct">Ventas Netas</div><div class="bars">
+      <div class="brow"><div class="blb">MPO</div><div class="btr"><div class="bf" style="width:${vnM+vnP>0?vnM/(vnM+vnP)*100:0}%;background:var(--mpo)"><span class="bfv">${CLP(vnM)}</span></div></div><div class="bpc">${vnM+vnP>0?PCT(vnM/(vnM+vnP)):''}</div></div>
+      <div class="brow"><div class="blb">PAJ</div><div class="btr"><div class="bf" style="width:${vnM+vnP>0?vnP/(vnM+vnP)*100:0}%;background:var(--paj)"><span class="bfv">${CLP(vnP)}</span></div></div><div class="bpc">${vnM+vnP>0?PCT(vnP/(vnM+vnP)):''}</div></div>
+    </div></div>
+    <div class="bc"><div class="bct">Margen Bruto %</div><div class="bars">
+      <div class="brow"><div class="blb">MPO</div><div class="btr"><div class="bf" style="width:${Math.min(mbrPM*100,100)}%;background:var(--mpo)"><span class="bfv">${PCT(mbrPM)}</span></div></div><div class="bpc">${CLP(mbrM)}</div></div>
+      <div class="brow"><div class="blb">PAJ</div><div class="btr"><div class="bf" style="width:${Math.min(mbrPP*100,100)}%;background:var(--paj)"><span class="bfv">${PCT(mbrPP)}</span></div></div><div class="bpc">${CLP(mbrPj)}</div></div>
+    </div></div>
+  </div>`:''
+
+  const html=`
+  <div class="kg">
+    <div class="kpi ba"><div class="kl">Ventas Netas</div><div class="kv" style="color:var(--acc)">${CLP(vn)}</div><div class="ks">${fP(per)} · ${lbl}</div></div>
+    <div class="kpi"><div class="kl">CMV</div><div class="kv nn">${CLP(cmv)}</div><div class="ks">${PCT(vn>0?cmv/vn:0)} de VN</div><div class="kbar"><div class="kbf" style="width:${vn>0?Math.min(cmv/vn*100,100):0}%;background:#ccc"></div></div></div>
+    <div class="kpi bg"><div class="kl">Margen Bruto</div><div class="kv np">${CLP(mbr)}</div><div class="ks">${PCT(mbrP)} de VN</div><div class="kbar"><div class="kbf" style="width:${Math.min(mbrP*100,100)}%;background:var(--grn)"></div></div></div>
+    <div class="kpi ${eb>=0?'bg':'br'}"><div class="kl">EBITDA</div><div class="kv ${cls(eb)}">${CLP(eb)}</div><div class="ks">${PCT(ebP)} de VN</div><div class="kbar"><div class="kbf" style="width:${Math.min(Math.abs(ebP)*100,100)}%;background:${eb>=0?'var(--grn)':'var(--red)'}"></div></div></div>
+  </div>
+  ${comparativo}
+  <div class="sec">
+    <div class="sh"><div class="st">Estado de Resultados · ${fP(per)} · ${lbl} ${is3?'<span style="font-size:10px;color:var(--mut);margin-left:6px">columnas MPO % y PAJ % = participación sobre el consolidado</span>':''}</div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Cuenta</th><th>${is3?'Consolidado':'Monto'}</th>${th3}</tr></thead>
+      <tbody>
+        ${trs('INGRESOS')}
+        <tr><td>Ventas Brutas</td><td>${CLP(d[F.VB])}</td>${is3?`<td class="cm">${CLP(m[F.VB])}</td><td class="cm" style="font-size:11px">${d[F.VB]?PCT((m[F.VB]||0)/d[F.VB]):''}</td><td class="cp">${CLP(j[F.VB])}</td><td class="cp" style="font-size:11px">${d[F.VB]?PCT((j[F.VB]||0)/d[F.VB]):''}</td>`:''}</tr>
+        <tr><td style="padding-left:22px;color:var(--mut);font-size:12px">— IVA Débito</td><td class="nn">${CLP(-(d[F.IVA]||0))}</td>${is3?`<td class="nn cm">${CLP(-(m[F.IVA]||0))}</td><td></td><td class="nn cp">${CLP(-(j[F.IVA]||0))}</td><td></td>`:''}</tr>
+        <tr class="tt"><td>Ventas Netas</td><td>${CLP(vn)}</td>${is3?`<td class="cm">${CLP(vnM)}</td><td class="cm" style="font-size:11px">${vn?PCT(vnM/vn):''}</td><td class="cp">${CLP(vnP)}</td><td class="cp" style="font-size:11px">${vn?PCT(vnP/vn):''}</td>`:''}</tr>
+        ${trs('COSTO DE VENTA')}
+        <tr class="cl" onclick="showD('cmv')"><td>CMV Total ↗</td><td class="nn">${CLP(-cmv)}</td>${is3?`<td class="nn cm">${CLP(-cmvM)}</td><td class="cm" style="font-size:11px">${cmv?PCT(cmvM/cmv):''}</td><td class="nn cp">${CLP(-cmvP)}</td><td class="cp" style="font-size:11px">${cmv?PCT(cmvP/cmv):''}</td>`:''}</tr>
+        <tr class="tt"><td>Margen Bruto</td><td class="${cls(mbr)}">${CLP(mbr)} <span style="font-size:10px">(${PCT(mbrP)})</span></td>${is3?`<td class="cm ${cls(mbrM)}">${CLP(mbrM)} <span style="font-size:10px">(${PCT(mbrPM)})</span></td><td class="cm" style="font-size:11px">${mbr?PCT(mbrM/mbr):''}</td><td class="cp ${cls(mbrPj)}">${CLP(mbrPj)} <span style="font-size:10px">(${PCT(mbrPP)})</span></td><td class="cp" style="font-size:11px">${mbr?PCT(mbrPj/mbr):''}</td>`:''}</tr>
+        ${trs('GASTOS OPERACIONALES')}
+        <tr class="cl" onclick="showD('rrhh')"><td>RRHH ↗</td><td class="nn">${CLP(-(d[F.RT]||0))}</td>${is3?`<td class="nn cm">${CLP(-rrhhM)}</td><td class="cm" style="font-size:11px">${d[F.RT]?PCT(rrhhM/d[F.RT]):''}</td><td class="nn cp">${CLP(-rrhhP)}</td><td class="cp" style="font-size:11px">${d[F.RT]?PCT(rrhhP/d[F.RT]):''}</td>`:''}</tr>
+        <tr class="cl" onclick="showD('arr')"><td>Arriendos ↗</td><td class="nn">${CLP(-(arrM+arrP))}</td>${is3?`<td class="nn cm">${CLP(-arrM)}</td><td class="cm" style="font-size:11px">${arrM+arrP?PCT(arrM/(arrM+arrP)):''}</td><td class="nn cp">${CLP(-arrP)}</td><td class="cp" style="font-size:11px">${arrM+arrP?PCT(arrP/(arrM+arrP)):''}</td>`:''}</tr>
+        <tr class="cl" onclick="showD('royalty')"><td>Royalty ↗</td><td class="nn">${CLP(-(royM+royP))}</td>${is3?`<td class="nn cm">${CLP(-royM)}</td><td class="cm" style="font-size:11px">${royM+royP?PCT(royM/(royM+royP)):''}</td><td class="nn cp">${CLP(-royP)}</td><td class="cp" style="font-size:11px">${royM+royP?PCT(royP/(royM+royP)):''}</td>`:''}</tr>
+        <tr class="cl" onclick="showD('op')"><td>Gastos Op. ↗ <span class="bdg dy">pendiente TC</span></td><td class="nn">${CLP(-(opM+opP))}</td>${is3?`<td class="nn cm">${CLP(-opM)}</td><td class="cm" style="font-size:11px">${opM+opP?PCT(opM/(opM+opP)):''}</td><td class="nn cp">${CLP(-opP)}</td><td class="cp" style="font-size:11px">${opM+opP?PCT(opP/(opM+opP)):''}</td>`:''}</tr>
+        <tr class="tt"><td>Total Gastos</td><td class="nn">${CLP(-tg)}</td>${is3?`<td class="nn cm">${CLP(-tgM)}</td><td class="cm" style="font-size:11px">${tg?PCT(tgM/tg):''}</td><td class="nn cp">${CLP(-tgP)}</td><td class="cp" style="font-size:11px">${tg?PCT(tgP/tg):''}</td>`:''}</tr>
+        ${trs('RESULTADO')}
+        <tr class="tt" style="font-size:13px"><td>EBITDA</td><td class="${cls(eb)}">${CLP(eb)} <span style="font-size:10px">(${PCT(ebP)})</span></td>${is3?`<td class="${cls(ebM)} cm">${CLP(ebM)} <span style="font-size:10px">(${vnM>0?PCT(ebM/vnM):'—'})</span></td><td class="cm" style="font-size:11px">${eb?PCT(ebM/eb):''}</td><td class="${cls(ebPj)} cp">${CLP(ebPj)} <span style="font-size:10px">(${vnP>0?PCT(ebPj/vnP):'—'})</span></td><td class="cp" style="font-size:11px">${eb?PCT(ebPj/eb):''}</td>`:''}</tr>
+      </tbody>
+    </table></div>
+  </div>`;
+  show('eerr',html);
+}
+
+// ── FLUJO ─────────────────────────────────────────────────
+function rFlujo(){
+  const lf=loc==='mpo'?'Mall Plaza Oeste':loc==='paj'?'Líder Pajaritos':null;
+  const crP=cart.filter(d=>{
+    if(ma2p(d[cMESANO])!==per) return false;
+    if(!lf) return true;
+    return gL(d[cLOCAL])===lf;
+  });
+  const totA=crP.reduce((a,d)=>a+(d[cABONO]||0),0);
+  const totC=crP.reduce((a,d)=>a+(d[cCARGO]||0),0);
+
+  // Abonos por tipo
+  const aT={};
+  crP.forEach(d=>{const ab=d[cABONO]||0;if(!ab)return;const t=d[cTIPO]?(d[cTIPO].name||'Sin tipo'):'Sin tipo';aT[t]=(aT[t]||0)+ab;});
+
+  // Cargos por tipo con descripcion
+  const cT={};
+  crP.forEach(d=>{const ca=d[cCARGO]||0;if(!ca)return;const t=d[cTIPO]?(d[cTIPO].name||'Sin tipo'):'Sin tipo';cT[t]=(cT[t]||0)+ca;});
+
+  // Top egresos individuales con descripción real
+  const topC=crP.filter(d=>d[cCARGO]>0).sort((a,b)=>(b[cCARGO]||0)-(a[cCARGO]||0)).slice(0,15);
+
+  const aRows=Object.entries(aT).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<tr><td>${t}</td><td class="np">${CLP(v)}</td><td>${totA>0?PCT(v/totA):'—'}</td></tr>`).join('');
+  const cRows=Object.entries(cT).sort((a,b)=>b[1]-a[1]).map(([t,v])=>`<tr><td>${t}</td><td class="nn">${CLP(-v)}</td><td>${totC>0?PCT(v/totC):'—'}</td></tr>`).join('');
+  const tRows=topC.map(d=>{
+    const desc=d[cDESC]||'—';const tipo=d[cTIPO]?(d[cTIPO].name||'—'):'—';
+    return`<tr><td title="${desc}" style="max-width:250px;overflow:hidden;text-overflow:ellipsis">${desc.substring(0,50)}${desc.length>50?'...':''}</td><td><span class="bdg dm">${tipo}</span></td><td class="nn">${CLP(-(d[cCARGO]||0))}</td></tr>`;
+  }).join('');
+
+  const lbl=loc==='all'?'Consolidado (una cuenta bancaria)':loc==='mpo'?'MPO':'PAJ';
+  const html=`
+  <div class="kg">
+    <div class="kpi bg"><div class="kl">Ingresos Caja</div><div class="kv np">${CLP(totA)}</div><div class="ks">Abonos · ${lbl}</div></div>
+    <div class="kpi br"><div class="kl">Egresos Caja</div><div class="kv nn">${CLP(totC)}</div><div class="ks">Cargos · ${lbl}</div></div>
+    <div class="kpi ${totA-totC>=0?'bg':'br'}"><div class="kl">Flujo Neto</div><div class="kv ${cls(totA-totC)}">${CLP(totA-totC)}</div><div class="ks">Resultado del período</div></div>
+    <div class="kpi"><div class="kl">Movimientos</div><div class="kv">${crP.length}</div><div class="ks">Registros en cartola</div></div>
+  </div>
+  ${loc==='all'?`<div class="al ali">La caja es una sola cuenta bancaria — los ingresos no se pueden separar por local directamente. En las vistas MPO/PAJ los ingresos se estiman proporcionalmente por ventas Toteat.</div>`:''}
+  <div class="g2" style="margin-bottom:14px">
+    <div class="sec"><div class="sh"><div class="st">Abonos por Tipo</div></div>
+      <div class="tw"><table><thead><tr><th>Tipo</th><th>Monto</th><th>%</th></tr></thead>
+      <tbody>${aRows}<tr class="tt"><td>Total Abonos</td><td class="np">${CLP(totA)}</td><td>100%</td></tr></tbody></table></div></div>
+    <div class="sec"><div class="sh"><div class="st">Egresos por Tipo</div></div>
+      <div class="tw"><table><thead><tr><th>Tipo</th><th>Monto</th><th>%</th></tr></thead>
+      <tbody>${cRows}<tr class="tt"><td>Total Egresos</td><td class="nn">${CLP(-totC)}</td><td>100%</td></tr></tbody></table></div></div>
+  </div>
+  <div class="sec"><div class="sh"><div class="st">Top Egresos Individuales con Descripción · ${fP(per)}</div></div>
+    <div class="tw"><table><thead><tr><th>Descripción (Cartola)</th><th>Tipo</th><th>Monto</th></tr></thead>
+    <tbody>${tRows||'<tr><td colspan="3" style="text-align:center;padding:18px;color:var(--mut)">Sin datos</td></tr>'}</tbody></table></div></div>
+  <div class="al alw">⚠️ Egresos "Sin clasificar" requieren revisión en Cartola Bancaria CC — son pagos sin tipo asignado.</div>`;
+  show('flujo',html);
+}
+
+// ── EVOLUCIÓN ─────────────────────────────────────────────
+function rEvol(){
+  const ln=loc==='mpo'?'Mall Plaza Oeste':loc==='paj'?'Líder Pajaritos':null;
+  const ps=[...new Set(eeff.map(d=>d[F.PER]).filter(Boolean))].sort().slice(-12);
+  const series=ps.map(p=>{
+    if(ln)return eeff.find(d=>d[F.PER]===p&&gL(d[F.LOC])===ln)||{};
+    const rows=eeff.filter(d=>d[F.PER]===p&&['Mall Plaza Oeste','Líder Pajaritos'].includes(gL(d[F.LOC])));
+    const s=k=>rows.reduce((a,r)=>a+(r[k]||0),0);
+    const vn=s(F.VN),cmv=s(F.CMV),mbr=vn-cmv;
+    return{[F.VN]:vn,[F.CMV]:cmv,[F.MBR]:mbr,[F.MBP]:vn>0?mbr/vn:0};
+  });
+  const mx=Math.max(...series.map(d=>d[F.VN]||0),1);
+  const bH=ps.map((p,i)=>{const d=series[i],vn=d[F.VN]||0,mb=Math.max(d[F.MBR]||0,0);
+    return`<div class="mc"><div class="mbw"><div class="mb" style="height:${Math.round(vn/mx*100)}%;background:rgba(45,78,245,.18)" title="${CLP(vn)}"></div><div class="mb" style="height:${Math.round(mb/mx*100)}%;background:var(--grn)" title="${CLP(mb)}"></div></div><div class="ml">${fP(p).substring(0,3)}</div></div>`;}).join('');
+  const tR=ps.map((p,i)=>{const d=series[i],vn=d[F.VN]||0,cmv=d[F.CMV]||0,mbr=d[F.MBR]||(vn-cmv);
+    return`<tr><td>${fP(p)}</td><td>${CLP(vn)}</td><td class="nn">${CLP(-cmv)}</td><td class="${cls(mbr)}">${CLP(mbr)}</td><td class="${cls(d[F.MBP])}">${PCT(d[F.MBP])}</td></tr>`;}).reverse().join('');
+  const html=`
+  <div class="ew"><div class="bct">Ventas Netas vs Margen Bruto · últimos 12 meses</div>
+    <div style="display:flex;gap:12px;margin-bottom:6px">
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mut)"><div style="width:10px;height:10px;background:rgba(45,78,245,.18);border-radius:2px"></div>VN</div>
+      <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mut)"><div style="width:10px;height:10px;background:var(--grn);border-radius:2px"></div>MB</div>
+    </div><div class="mini">${bH}</div></div>
+  <div class="sec"><div class="sh"><div class="st">Histórico</div></div>
+    <div class="tw"><table><thead><tr><th>Período</th><th>VN</th><th>CMV</th><th>Margen $</th><th>MB%</th></tr></thead>
+    <tbody>${tR}</tbody></table></div></div>`;
+  show('evol',html);
+}
+
+// ── CMV ───────────────────────────────────────────────────
+function rCMV(){
+  const lf=loc==='mpo'?'recSZCUVytXmhfnn1':loc==='paj'?'recJLgzYXhumNLitT':null;
+  const vtf=vt.filter(d=>{
+    if(ma2p(d['fldcW9dyQVuAvPhGd'])!==per) return false;
+    const t=d['fldnHOi6YLus3ij1J']?(d['fldnHOi6YLus3ij1J'].name||''):''; if(t!=='productos') return false;
+    if(!lf) return true;
+    const la=d['fldjKhsdUBU0RRU96']||[],lid=la.length>0?(typeof la[0]==='object'?la[0].id:la[0]):''; return lid===lf;
+  });
+  const bS={},bF={};let tot=0;
+  vtf.forEach(d=>{
+    const s=d['fldKlEBzCotMIYiaV']?(d['fldKlEBzCotMIYiaV'].name||d['fldKlEBzCotMIYiaV']):'Sin sabor';
+    const f=d['fldLSP5iERGwVfExr']?(d['fldLSP5iERGwVfExr'].name||d['fldLSP5iERGwVfExr']):'Sin formato';
+    const c=d['fldpdNxgpMsvPjkax']||0; tot+=c;
+    if(!bS[s])bS[s]={cmv:0,n:0};bS[s].cmv+=c;bS[s].n++;
+    if(!bF[f])bF[f]={cmv:0,n:0};bF[f].cmv+=c;bF[f].n++;
+  });
+  const sR=Object.entries(bS).sort((a,b)=>b[1].cmv-a[1].cmv).map(([s,v])=>`<tr><td>${s||'—'}</td><td>${v.n}</td><td>${CLP(v.cmv)}</td><td>${tot>0?PCT(v.cmv/tot):'—'}</td></tr>`).join('');
+  const fR=Object.entries(bF).sort((a,b)=>b[1].cmv-a[1].cmv).map(([f,v])=>`<tr><td>${f||'—'}</td><td>${v.n}</td><td>${CLP(v.cmv)}</td><td>${tot>0?PCT(v.cmv/tot):'—'}</td></tr>`).join('');
+  const html=`
+  <div class="kg">
+    <div class="kpi ba"><div class="kl">CMV Total</div><div class="kv" style="color:var(--acc)">${CLP(tot)}</div><div class="ks">${vtf.length} líneas · ${fP(per)}</div></div>
+    <div class="kpi"><div class="kl">Sabores activos</div><div class="kv">${Object.keys(bS).length}</div><div class="ks">Con receta y costo</div></div>
+    <div class="kpi"><div class="kl">Formatos</div><div class="kv">${Object.keys(bF).length}</div><div class="ks">Packing incluido</div></div>
+  </div>
+  <div class="al ali">CMV = ingredientes × costos unitarios reales + packing por formato. Click en ↗ CMV en Resultado Económico para ver apertura por insumo.</div>
+  <div class="g2">
+    <div class="sec"><div class="sh"><div class="st">CMV por Sabor</div></div>
+      <div class="tw"><table><thead><tr><th>Sabor</th><th>#</th><th>CMV</th><th>%</th></tr></thead>
+      <tbody>${sR||'<tr><td colspan="4" style="text-align:center;padding:18px;color:var(--mut)">Sin datos</td></tr>'}</tbody></table></div></div>
+    <div class="sec"><div class="sh"><div class="st">CMV por Formato</div></div>
+      <div class="tw"><table><thead><tr><th>Formato</th><th>#</th><th>CMV</th><th>%</th></tr></thead>
+      <tbody>${fR||'<tr><td colspan="4" style="text-align:center;padding:18px;color:var(--mut)">Sin datos</td></tr>'}</tbody></table></div></div>
+  </div>`;
+  show('cmv',html);
+}
+
+// ── GASTOS ────────────────────────────────────────────────
+function rGastos(){
+  const d=getData(per);
+  const m=raw(per,'Mall Plaza Oeste'),j=raw(per,'Líder Pajaritos');
+  const vn=d[F.VN]||0,tg=d[F.TG]||0;
+  const lbl=loc==='all'?'Consolidado':loc==='mpo'?'MPO':'PAJ';
+  const lf=loc==='mpo'?'Mall Plaza Oeste':loc==='paj'?'Líder Pajaritos':null;
+
+  // Nómina por empleado
+  const nomP=nom.filter(r=>{
+    if((r[nPER])!==per) return false;
+    if(!lf) return true;
+    const lo=r[nLOC]?(r[nLOC].name||r[nLOC]):''; return lo===lf||lo.includes(lf.split(' ')[0]);
+  });
+
+  // Insumos desde cartola
+  const insC=cart.filter(d=>{
+    if(ma2p(d[cMESANO])!==per) return false;
+    if(lf&&gL(d[cLOCAL])!==lf) return false;
+    const t=d[cTIPO]?(d[cTIPO].name||''):''; return t==='Insumo';
+  });
+  const totIns=insC.reduce((a,d)=>a+(d[cCARGO]||0),0);
+
+  const nomRows=nomP.map(r=>{
+    const lo=r[nLOC]?(r[nLOC].name||''):'';
+    const rutVal=r[nRUT]?(r[nRUT].name||'—'):'—';
+     // nNOMBRE tiene el RUT con formato → usar para lookup en getNomEmp
+     const nombre=getNomEmp(rutVal);
+    const s=r[nSUELDO]||0,b=r[nBONO]||0;
+    const haberes=r[nHABERES]||0,liquido=r[nLIQUIDO]||0;
+    const isP=lo.includes('Pajar')||lo==='Pajaritos';
+    return`<tr><td><strong>${nombre}</strong><br><span style="font-size:10px;color:var(--mut)">${rutVal}</span></td><td><span class="bdg ${isP?'dp2':'dm'}">${isP?'PAJ':'MPO'}</span></td><td>${CLP(s)}</td><td>${b>0?CLP(b):'—'}</td><td>${CLP(haberes)}</td><td>${CLP(liquido)}</td></tr>`;
+  }).join('');
+  const totNomS=nomP.reduce((a,r)=>a+(r[nSUELDO]||0),0);
+  const totNomB=nomP.reduce((a,r)=>a+(r[nBONO]||0),0);
+  const totNomF=nomP.reduce((a,r)=>a+(r[nCOL]||0)+(r[nMOV]||0),0);
+
+  const insRows=insC.sort((a,b)=>(b[cCARGO]||0)-(a[cCARGO]||0)).map(d=>{
+    const desc=d[cDESC]||'—';
+    return`<tr><td title="${desc}" style="max-width:220px;overflow:hidden;text-overflow:ellipsis">${desc.substring(0,45)}${desc.length>45?'...':''}</td><td class="nn">${CLP(-(d[cCARGO]||0))}</td></tr>`;
+  }).join('');
+
+  const html=`
+  <div class="kg">
+    <div class="kpi br"><div class="kl">Total Gastos Op.</div><div class="kv nn">${CLP(tg)}</div><div class="ks">${vn>0?PCT(tg/vn)+' de VN':''}</div></div>
+    <div class="kpi"><div class="kl">RRHH Total</div><div class="kv">${CLP(d[F.RT])}</div><div class="ks">${tg>0?PCT((d[F.RT]||0)/tg)+' del total':''}</div></div>
+    <div class="kpi"><div class="kl">Arr+Royalty</div><div class="kv">${CLP((d[F.AM]||0)+(d[F.AB]||0)+(d[F.ROY]||0))}</div><div class="ks">${tg>0?PCT(((d[F.AM]||0)+(d[F.AB]||0)+(d[F.ROY]||0))/tg)+' del total':''}</div></div>
+    <div class="kpi by"><div class="kl">Insumos (cartola)</div><div class="kv">${CLP(totIns)}</div><div class="ks">${insC.length} movimientos clasificados</div></div>
+  </div>
+  <div class="sec"><div class="sh"><div class="st">RRHH por Empleado · ${fP(per)} · ${lbl}</div></div>
+    <div class="tw"><table>
+      <thead><tr><th>Empleado</th><th>Local</th><th>Sueldo Base</th><th>Bono Dev.</th><th>Total Haberes</th><th>Líquido</th></tr></thead>
+      <tbody>${nomRows||'<tr><td colspan="6" style="text-align:center;padding:18px;color:var(--mut)">Sin datos de nómina para este período</td></tr>'}
+        <tr class="tt"><td colspan="2">Totales</td><td>${CLP(totNomS)}</td><td>${CLP(totNomB)}</td><td>${CLP(nomP.reduce((a,r)=>a+(r[nHABERES]||0),0))}</td><td>${CLP(nomP.reduce((a,r)=>a+(r[nLIQUIDO]||0),0))}</td></tr>
+      </tbody>
+    </table></div></div>
+  <div class="g2">
+    <div class="sec"><div class="sh"><div class="st">Insumos en Cartola · ${fP(per)}</div></div>
+      <div class="tw"><table><thead><tr><th>Descripción</th><th>Monto</th></tr></thead>
+      <tbody>${insRows||'<tr><td colspan="2" style="text-align:center;padding:18px;color:var(--mut)">Sin insumos clasificados en cartola</td></tr>'}
+        <tr class="tt"><td>Total Insumos</td><td class="nn">${CLP(-totIns)}</td></tr>
+      </tbody></table></div></div>
+    <div class="sec"><div class="sh"><div class="st">Resumen Gastos · ${lbl}</div></div>
+      <div class="tw"><table>
+        <thead><tr><th>Categoría</th><th>Fuente</th><th>Monto</th><th>% VN</th><th>% Gastos</th></tr></thead>
+        <tbody>
+          <tr><td>Sueldos + Beneficios</td><td><span class="bdg dg">Nómina</span></td><td class="nn">${CLP(-(d[F.RS]||0)-(d[F.RF]||0))}</td><td class="nn">${vn>0?PCT(-((d[F.RS]||0)+(d[F.RF]||0))/vn):''}</td><td>${tg>0?PCT(((d[F.RS]||0)+(d[F.RF]||0))/tg):''}</td></tr>
+          <tr><td>Bonos Devengados</td><td><span class="bdg dg">Nómina</span></td><td class="nn">${CLP(-(d[F.RB]||0))}</td><td class="nn">${vn>0?PCT(-(d[F.RB]||0)/vn):''}</td><td>${tg>0?PCT((d[F.RB]||0)/tg):''}</td></tr>
+          <tr><td>Arriendo Módulo</td><td><span class="bdg dm">Southern</span></td><td class="nn">${CLP(-(d[F.AM]||0))}</td><td class="nn">${vn>0?PCT(-(d[F.AM]||0)/vn):''}</td><td>${tg>0?PCT((d[F.AM]||0)/tg):''}</td></tr>
+          <tr><td>Arriendo Bodega</td><td><span class="bdg dm">Southern</span></td><td class="nn">${CLP(-(d[F.AB]||0))}</td><td class="nn">${vn>0?PCT(-(d[F.AB]||0)/vn):''}</td><td>${tg>0?PCT((d[F.AB]||0)/tg):''}</td></tr>
+          <tr><td>Royalty</td><td><span class="bdg dm">Southern</span></td><td class="nn">${CLP(-(d[F.ROY]||0))}</td><td class="nn">${vn>0?PCT(-(d[F.ROY]||0)/vn):''}</td><td>${tg>0?PCT((d[F.ROY]||0)/tg):''}</td></tr>
+          <tr><td>Gastos Op. <span class="bdg dy">TC pendiente</span></td><td><span class="bdg dy">Facturas+TC</span></td><td class="nn">${CLP(-(d[F.OP]||0))}</td><td class="nn">${vn>0?PCT(-(d[F.OP]||0)/vn):''}</td><td>${tg>0?PCT((d[F.OP]||0)/tg):''}</td></tr>
+          <tr class="tt"><td>Total Gastos</td><td></td><td class="nn">${CLP(-tg)}</td><td class="nn">${vn>0?PCT(-tg/vn):''}</td><td>100%</td></tr>
+        </tbody>
+      </table></div>
+  </div>
+  <div class="al alw" style="margin-top:12px">💳 Gastos tarjeta de crédito y facturas SII pendientes de integración. Próximamente en Gastos Operacionales con apertura por item.</div>`;
+  show('gastos',html);
+}
+
+// ── DETAIL PANEL ──────────────────────────────────────────
+function showD(tipo){
+  const d=getData(per);
+  const m=raw(per,'Mall Plaza Oeste'),j=raw(per,'Líder Pajaritos');
+  const titles={cmv:'Apertura CMV por Sabor',rrhh:'Detalle RRHH por Empleado',arr:'Detalle Arriendos',royalty:'Royalty',op:'Gastos Operacionales'};
+  document.getElementById('dtit').textContent=titles[tipo];
+  let html='';
+
+  if(tipo==='cmv'){
+    const lf=loc==='mpo'?'recSZCUVytXmhfnn1':loc==='paj'?'recJLgzYXhumNLitT':null;
+    // CMV total directo desde EEFF (ya calculado y verificado)
+    const tot=d[F.CMV]||0;
+    const vtf=vt.filter(d2=>{
+      if(ma2p(d2['fldcW9dyQVuAvPhGd'])!==per) return false;
+      const t=d2['fldnHOi6YLus3ij1J']?(d2['fldnHOi6YLus3ij1J'].name||''):''; if(t!=='productos') return false;
+      if(!lf) return true;
+      const la=d2['fldjKhsdUBU0RRU96']||[],lid=la.length>0?(typeof la[0]==='object'?la[0].id:la[0]):''; return lid===lf;
+    });
+
+    // Índice CMV_productos por sabor+formato
+    const idxCP={};
+    // CMV_productos field IDs: fldDep1ndNlceayOb=Sabor, fldoBpokONMxvbHzx=Formato
+    // fldAvTFlmKQpRZLnG=CMV_Insumos, fldMi3zRVNtY6A2v5=CMV_Packing
+    cmvProd.forEach(r=>{
+      const sObj=r['fldDep1ndNlceayOb']; const s=sObj?(sObj.name||''):'';
+      const fObj=r['fldoBpokONMxvbHzx']; const f=fObj?(fObj.name||''):'';
+      if(s&&f) idxCP[s+'|'+f]={insumos:r['fldAvTFlmKQpRZLnG']||0,packing:r['fldMi3zRVNtY6A2v5']||0};
+    });
+
+    // Calcular CMV_Insumos y CMV_Packing reales cruzando ventas × CMV_productos
+    let totInsumos=0, totPacking=0;
+    const bySabor={}, byCategoria={'Insumos':0,'Packing':0};
+
+    vtf.forEach(d2=>{
+      const s=d2['fldKlEBzCotMIYiaV']?(d2['fldKlEBzCotMIYiaV'].name||d2['fldKlEBzCotMIYiaV']):'Sin sabor';
+      const f=d2['fldLSP5iERGwVfExr']?(d2['fldLSP5iERGwVfExr'].name||d2['fldLSP5iERGwVfExr']):'';
+      const unids=d2['fldCHvpimOmPxNONk']||0;
+      const cmvLinea=d2['fldpdNxgpMsvPjkax']||0;
+      const sku=idxCP[s+'|'+f];
+
+      if(!bySabor[s]) bySabor[s]={cmv:0,insumos:0,packing:0,n:0};
+      bySabor[s].cmv+=cmvLinea;
+      bySabor[s].n++;
+
+      if(sku&&unids>0){
+        const ins=sku.insumos*unids;
+        const pack=sku.packing*unids;
+        bySabor[s].insumos+=ins;
+        bySabor[s].packing+=pack;
+        totInsumos+=ins;
+        totPacking+=pack;
+      } else {
+        bySabor[s].insumos+=(cmvLinea*0.7); // estimado
+        bySabor[s].packing+=(cmvLinea*0.3);
+        totInsumos+=(cmvLinea*0.7);
+        totPacking+=(cmvLinea*0.3);
+      }
+    });
+
+    // Costos unitarios por insumo agrupados por categoría
+    const cuByCat={};
+    cu.filter(r=>{
+      const est=r['fldPF3C2Gc7PYQb8J']?(r['fldPF3C2Gc7PYQb8J'].name||''):'';
+      return est==='OK'&&(r['fldLwFVAoTyvENvV9']||0)>0;
+    }).forEach(r=>{
+      const cat=r['fldrYituQRCBUdNEL']?(r['fldrYituQRCBUdNEL'].name||'Otros'):'Otros';
+      if(!cuByCat[cat]) cuByCat[cat]=[];
+      cuByCat[cat].push({nom:r['fldcZC6Zky9DoPuJG']||'—',costo:r['fldLwFVAoTyvENvV9']||0,unidad:r['fldmLYMZ6TrONSYyj']?(r['fldmLYMZ6TrONSYyj'].name||''):'—'});
+    });
+
+    const cuRows=Object.entries(cuByCat).map(([cat,items])=>`
+      <tr class="ts"><td colspan="3">${cat}</td></tr>
+      ${items.sort((a,b)=>b.costo-a.costo).map(i=>`<tr><td style="padding-left:20px">${i.nom}</td><td>${CLP(i.costo)}</td><td style="color:var(--mut)">${i.unidad}</td></tr>`).join('')}
+    `).join('');
+
+    html=`<div class="dkg">
+      <div class="dk"><div class="dkl">CMV Total</div><div class="dkv nn">${CLP(tot)}</div></div>
+      <div class="dk"><div class="dkl">% de VN</div><div class="dkv">${PCT((d[F.VN]||0)>0?tot/(d[F.VN]||1):0)}</div></div>
+      <div class="dk"><div class="dkl">Insumos (receta)</div><div class="dkv">${CLP(totInsumos)} <span style="font-size:10px;color:var(--mut)">${tot>0?PCT(totInsumos/tot):''}</span></div></div>
+      <div class="dk"><div class="dkl">Packing</div><div class="dkv">${CLP(totPacking)} <span style="font-size:10px;color:var(--mut)">${tot>0?PCT(totPacking/tot):''}</span></div></div>
+    </div>
+    <div class="st" style="margin-bottom:6px">CMV por Sabor · Insumos vs Packing</div>
+    <div class="tw" style="margin-bottom:12px"><table>
+      <thead><tr><th>Sabor</th><th>CMV Total</th><th>Insumos</th><th>Packing</th><th>% del CMV</th></tr></thead>
+      <tbody>${Object.entries(bySabor).sort((a,b)=>b[1].cmv-a[1].cmv).map(([s,v])=>
+        `<tr><td>${s}</td><td>${CLP(v.cmv)}</td><td>${CLP(v.insumos)}</td><td>${CLP(v.packing)}</td><td>${tot>0?PCT(v.cmv/tot):'—'}</td></tr>`
+      ).join('')}</tbody>
+    </table></div>
+    <div class="st" style="margin-bottom:6px">Costos Unitarios por Insumo (base del cálculo)</div>
+    <div class="tw"><table><thead><tr><th>Insumo</th><th>Costo/unidad</th><th>Unidad</th></tr></thead>
+    <tbody>${cuRows}</tbody></table></div>`;
+
+  } else if(tipo==='rrhh'){
+    // Índice RUT → nombre completo desde tabla EMPLEADOS
+    const idxEmp={};
+    empleados.forEach(e=>{
+      // returnFieldsByFieldId: fldt8Mpzu5hZW5bXK=nombre_completo, fldJ3yOPwKlGbq50A=rut
+      const rut=(e['fldJ3yOPwKlGbq50A']||'').trim();
+      const nom2=(e['fldt8Mpzu5hZW5bXK']||'').trim();
+      if(rut&&nom2) idxEmp[rut.replace(/[.-]/g,'').toUpperCase()]=nom2;
+    });
+    // getNomEmp está disponible globalmente
+    const lf=loc==='mpo'?'Mall Plaza Oeste':loc==='paj'?'Líder Pajaritos':null;
+    const rows=nom.filter(r=>{
+      if(r[nPER]!==per) return false;
+      if(!lf) return true;
+      const lo=r[nLOC]?(r[nLOC].name||''):''; return lo===lf||lo.includes(lf.split(' ')[0]);
+    });
+    const ts=rows.reduce((a,r)=>a+(r[nSUELDO]||0),0);
+    const tb=rows.reduce((a,r)=>a+(r[nBONO]||0),0);
+    const tf=rows.reduce((a,r)=>a+(r[nCOL]||0)+(r[nMOV]||0),0);
+    html=`<div class="dkg">
+      <div class="dk"><div class="dkl">Sueldos</div><div class="dkv">${CLP(ts)}</div></div>
+      <div class="dk"><div class="dkl">Bonos Dev.</div><div class="dkv">${CLP(tb)}</div></div>
+      <div class="dk"><div class="dkl">Beneficios</div><div class="dkv">${CLP(tf)}</div></div>
+      <div class="dk"><div class="dkl">Total</div><div class="dkv nn">${CLP(ts+tb+tf)}</div></div>
+    </div>
+    <div class="tw"><table><thead><tr><th>Empleado</th><th>Local</th><th>Sueldo Base</th><th>Bono Dev.</th><th>Total Haberes</th><th>Líquido</th></tr></thead>
+    <tbody>${rows.map(r=>{
+      const lo=r[nLOC]?(r[nLOC].name||r[nLOC]):'';
+      const rutVal=r[nRUT]?(r[nRUT].name||'—'):'—';
+      // Nombre: usar campo empleado (singleSelect con nombre) o fallback RUT
+      // nNOMBRE tiene RUT con formato → lookup en índice global
+      const nombre=getNomEmp(rutVal);
+      const s=r[nSUELDO]||0;           // sueldo_base
+      const haberes=r[nHABERES]||0;    // total_haberes (con leyes sociales)
+      const liquido=r[nLIQUIDO]||0;    // liquido_pagar
+      const b=r[nBONO]||0,col=r[nCOL]||0,mov=r[nMOV]||0;
+      const isP=lo.includes('Pajar')||lo==='Pajaritos';
+      return`<tr>
+        <td><strong>${nombre}</strong><br><span style="font-size:10px;color:var(--mut)">${rutVal}</span></td>
+        <td><span class="bdg ${isP?'dp2':'dm'}">${isP?'PAJ':'MPO'}</span></td>
+        <td>${CLP(s)}</td>
+        <td>${b>0?CLP(b):'—'}</td>
+        <td>${CLP(haberes)}</td>
+        <td>${CLP(liquido)}</td>
+      </tr>`;
+    }).join('')}
+    <tr class="tt"><td colspan="2">Totales</td><td>${CLP(ts)}</td><td>${CLP(tb)}</td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="al ali" style="margin-top:10px">Bonos devengados corresponden al mes anterior (regla de devengo). Los nombres de empleados se pueden agregar vinculando con tabla EMPLEADOS por RUT.</div>`;
+
+  } else if(tipo==='arr'){
+    html=`<div class="dkg">
+      <div class="dk"><div class="dkl">Arriendo Módulo</div><div class="dkv">${CLP(d[F.AM])}</div></div>
+      <div class="dk"><div class="dkl">Arriendo Bodega</div><div class="dkv">${CLP(d[F.AB])}</div></div>
+    </div>
+    ${loc==='all'?`<div class="g2" style="margin-bottom:10px">
+      <div class="dk"><div class="dkl cm">MPO Arriendo Mód</div><div class="dkv cm">${CLP(m[F.AM])}</div></div>
+      <div class="dk"><div class="dkl cp">PAJ Arriendo Mód</div><div class="dkv cp">${CLP(j[F.AM])}</div></div>
+      <div class="dk"><div class="dkl cm">MPO Bodega</div><div class="dkv cm">${CLP(m[F.AB])}</div></div>
+      <div class="dk"><div class="dkl cp">PAJ Bodega</div><div class="dkv cp">${CLP(j[F.AB])}</div></div>
+    </div>`:''}
+    <div class="al ali">Fuente: Gastos Southern Airtable. Facturas Southern Franchising SPA (76.416.716-3).</div>`;
+
+  } else if(tipo==='royalty'){
+    const vb=d[F.VB]||0,roy=d[F.ROY]||0;
+    const royM=m[F.ROY]||0,royP=j[F.ROY]||0;
+    const vbM=m[F.VB]||0,vbP=j[F.VB]||0;
+    html=`<div class="dkg">
+      <div class="dk"><div class="dkl">Royalty Total</div><div class="dkv nn">${CLP(roy)}</div></div>
+      <div class="dk"><div class="dkl">% VB real</div><div class="dkv">${PCT(vb>0?roy/vb:0)}</div></div>
+      <div class="dk"><div class="dkl cm">MPO Royalty</div><div class="dkv cm">${CLP(royM)} <span style="font-size:11px">(${PCT(vbM>0?royM/vbM:0)})</span></div></div>
+      <div class="dk"><div class="dkl cp">PAJ Royalty</div><div class="dkv cp">${CLP(royP)} <span style="font-size:11px">(${PCT(vbP>0?royP/vbP:0)})</span></div></div>
+    </div>
+    <div class="al ${Math.abs((vb>0?roy/vb:0)-0.06)<0.005?'ali':'alw'}">
+      Benchmark: 6% de VB. Real: ${PCT(vb>0?roy/vb:0)}. ${Math.abs((vb>0?roy/vb:0)-0.06)<0.005?'✅ Dentro del rango.':'⚠️ Verificar con factura Southern.'}
+    </div>`;
+
+  } else {
+    html=`<div class="dk" style="margin-bottom:12px"><div class="dkl">Gastos Operacionales</div><div class="dkv nn">${CLP(d[F.OP])}</div></div>
+    <div class="al alw">Este campo consolidará facturas SII + movimientos de tarjeta de crédito. Próximamente con apertura completa por item (proveedor, categoría, monto).</div>`;
+  }
+  document.getElementById('dbod').innerHTML=html;
+  document.getElementById('dpa').classList.add('open');
+  document.getElementById('ov').classList.add('open');
+}
+function closeD(){document.getElementById('dpa').classList.remove('open');document.getElementById('ov').classList.remove('open');}
+init();
+).length);
+}
+</script>
+</body>
+</html>
